@@ -1,0 +1,4 @@
+Populate with real content: For every brand page, fill all empty product cards in sections like "Wszystkie produkty".
+Use existing assets: Populate these cards with the unique product images already prepared for the Oferta, Spodnie, Koszulki categories. Do not use placeholders or repeats.
+Ensure component functionality: Each product card must display: a unique image, product name, price, and a working "DODAJ DO KOSZYKA" button.
+Update prototype: Link these cards to open a detailed product page. Ensure each brand page shows enough products (e.g., 8-12 items) to avoid an empty look.
