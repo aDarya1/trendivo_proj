@@ -7,7 +7,7 @@
     // Base path dla GitHub Pages - zmień na nazwę swojego repozytorium
     // Jeśli repo nazywa się "fashion-ecommerce", użyj: base: '/fashion-ecommerce/'
     // Jeśli używasz custom domain lub repo nazywa się tak samo jak username, użyj: base: '/'
-    base: '/',
+    base: '/trendivo_proj/',
     plugins: [react()],
     resolve: {
       extensions: ['.js', '.jsx', '.ts', '.tsx', '.json'],
