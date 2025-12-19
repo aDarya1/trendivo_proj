@@ -3,6 +3,7 @@ import { Button } from "../ui/button";
 import { getBrandById } from "../../lib/brands-data";
 import { getProductsByBrand } from "../../lib/brand-products-data";
 import ProductCard from "../ProductCard";
+import { toast } from "sonner";
 
 interface BrandProductsPageProps {
   brandId: string;
@@ -106,7 +107,13 @@ export default function BrandProductsPage({
                   image={product.image}
                   sizes={["XS", "S", "M", "L", "XL", "XXL"]}
                   category={product.category}
-                  onBuyNow={() => onNavigate("cart")}
+                  disableRedirect={true}
+                  onAddToCartSuccess={() => {
+                    toast.success("Produkt dodany do koszyka!", {
+                      description: product.name,
+                      duration: 3000,
+                    });
+                  }}
                 />
               ))}
             </div>

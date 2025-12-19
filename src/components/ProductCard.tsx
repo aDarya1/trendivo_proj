@@ -20,6 +20,8 @@ interface ProductCardProps {
   isOutOfStock?: boolean;
   colors?: string[];
   onBuyNow?: () => void;
+  disableRedirect?: boolean; // NEW: disable redirect after adding to cart
+  onAddToCartSuccess?: () => void; // NEW: callback when item is added successfully
 }
 
 export default function ProductCard({
@@ -36,6 +38,8 @@ export default function ProductCard({
   isOutOfStock = false,
   colors,
   onBuyNow,
+  disableRedirect = false,
+  onAddToCartSuccess,
 }: ProductCardProps) {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedColor, setSelectedColor] = useState<string | null>(null);
@@ -96,9 +100,16 @@ export default function ProductCard({
 
     // Show "Dodano!" state for 2 seconds
     setIsAdded(true);
+    
+    // Call success callback if provided
+    if (onAddToCartSuccess) {
+      onAddToCartSuccess();
+    }
+    
     setTimeout(() => {
       setIsAdded(false);
-      if (onBuyNow) {
+      // Only redirect if not disabled and onBuyNow is provided
+      if (!disableRedirect && onBuyNow) {
         onBuyNow();
       }
     }, 2000);

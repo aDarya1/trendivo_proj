@@ -13,13 +13,30 @@ import BrandsPage from "./components/pages/BrandsPage";
 import BrandLandingPage from "./components/pages/BrandLandingPageNew"; // CHANGED: use new brand landing
 import BrandProductsPage from "./components/pages/BrandProductsPage";
 import ProductDetailPage from "./components/pages/ProductDetailPage";
+import ProfilePage from "./components/pages/ProfilePage";
 import { CartProvider } from "./lib/cart-context";
 import DemoCartInitializer from "./components/DemoCartInitializer";
+import { Toaster } from "./components/ui/sonner";
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState("home");
 
   const handleNavigate = (page: string) => {
+    // Smooth transition for profile page
+    if (page === "profile" || page === "profil" || page === "konto") {
+      const main = document.querySelector("main");
+      if (main) {
+        main.style.opacity = "0";
+        setTimeout(() => {
+          setCurrentPage(page);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          setTimeout(() => {
+            if (main) main.style.opacity = "1";
+          }, 50);
+        }, 150);
+        return;
+      }
+    }
     setCurrentPage(page);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -102,6 +119,10 @@ export default function App() {
             category="men"
           />
         );
+      case "profile":
+      case "profil":
+      case "konto":
+        return <ProfilePage onNavigate={handleNavigate} />;
       default:
         return <HomePage onNavigate={handleNavigate} />;
     }
@@ -112,11 +133,12 @@ export default function App() {
       <DemoCartInitializer />
       <div className="min-h-screen flex flex-col">
         <Header onNavigate={handleNavigate} currentPage={currentPage} />
-        <main className="flex-1">
+        <main className="flex-1 transition-opacity duration-300">
           {renderPage()}
         </main>
         <Footer onNavigate={handleNavigate} />
       </div>
+      <Toaster />
     </CartProvider>
   );
 }
