@@ -127,7 +127,7 @@ export default function HomePage({ onNavigate }: HomePageProps) {
   return (
     <div>
       {/* Hero slider */}
-      <HeroSlider />
+      <HeroSlider onNavigate={onNavigate} />
 
       {/* Features */}
       <div className="bg-gray-50 py-8">

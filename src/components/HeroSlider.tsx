@@ -2,6 +2,10 @@ import { useState, useEffect } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "./ui/button";
 
+interface HeroSliderProps {
+  onNavigate?: (page: string) => void;
+}
+
 const slides = [
   {
     id: 1,
@@ -29,7 +33,7 @@ const slides = [
   },
 ];
 
-export default function HeroSlider() {
+export default function HeroSlider({ onNavigate }: HeroSliderProps) {
   const [currentSlide, setCurrentSlide] = useState(0);
 
   useEffect(() => {
@@ -100,7 +104,18 @@ export default function HeroSlider() {
                   <p className="text-xl md:text-2xl mb-8">{slide.subtitle}</p>
                 </>
               )}
-              <Button className="bg-orange-500 hover:bg-orange-600 px-8 py-6 text-lg shadow-lg">
+              <Button 
+                className="bg-orange-500 hover:bg-orange-600 px-8 py-6 text-lg shadow-lg transition-all hover:scale-105"
+                onClick={() => {
+                  if (onNavigate) {
+                    if (slide.cta.toLowerCase().includes("promocje")) {
+                      onNavigate("promotions");
+                    } else if (slide.cta.toLowerCase().includes("kolekcj")) {
+                      onNavigate("offer");
+                    }
+                  }
+                }}
+              >
                 {slide.cta}
               </Button>
             </div>

@@ -11,6 +11,7 @@ import CheckoutPage from "./components/pages/CheckoutPage";
 import CartPage from "./components/pages/CartPage";
 import BrandsPage from "./components/pages/BrandsPage";
 import BrandLandingPage from "./components/pages/BrandLandingPageNew"; // CHANGED: use new brand landing
+import BrandProductsPage from "./components/pages/BrandProductsPage";
 import ProductDetailPage from "./components/pages/ProductDetailPage";
 import { CartProvider } from "./lib/cart-context";
 import DemoCartInitializer from "./components/DemoCartInitializer";
@@ -30,10 +31,10 @@ export default function App() {
       return <ProductDetailPage productId={productId} onNavigate={handleNavigate} />;
     }
     
-    // Check for brand landing pages
+    // Check for brand pages - simple products page
     if (currentPage.startsWith("brand-")) {
       const brandId = currentPage.replace("brand-", "");
-      return <BrandLandingPage brandId={brandId} onNavigate={handleNavigate} />;
+      return <BrandProductsPage brandId={brandId} onNavigate={handleNavigate} />;
     }
 
     switch (currentPage) {
